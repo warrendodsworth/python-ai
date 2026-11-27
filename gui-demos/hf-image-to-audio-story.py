@@ -1,3 +1,12 @@
+"""Turn an uploaded photo into a narrated story using Hugging Face models.
+
+Run with: uv run streamlit run gui-demos/hf-image-to-audio-story.py
+The models and speaker embeddings are downloaded on first use. Gemma may
+require Hugging Face access and substantial memory. This demo uses Transformers
+pipelines to connect image captioning, story generation and speech synthesis.
+"""
+
+# 1. Import the model pipeline and the libraries used by the three stages.
 from transformers import pipeline
 from dotenv import find_dotenv, load_dotenv
 import torch
@@ -11,11 +20,12 @@ import streamlit as st
 # Hugging Face + Langchain in 5 mins | Access 200k+ FREE AI models for your AI apps
 # https://www.youtube.com/watch?v=_j7JEDWuqLE&t=1s
 
+# 2. Load credentials from .env before calling Hugging Face.
 load_dotenv(find_dotenv())
 HUGGINGFACEHUB_API_TOKEN = os.getenv("HUGGINGFACEHUB_API_TOKEN")
 
 
-# img2text
+# 3. Image -> caption: describe the uploaded photo in plain text.
 def img2text(url):
     image_2_text = pipeline(
         "image-to-text", model="Salesforce/blip-image-captioning-base"
@@ -25,7 +35,7 @@ def img2text(url):
     return text
 
 
-# text to speech - to generate the story
+# 4. Caption -> story: pass the description to a text-generation model.
 def generate_story(scenario):
     pipe = pipeline(
         "text-generation",
@@ -47,7 +57,7 @@ def generate_story(scenario):
     return assistant_response
 
 
-# text to speech - to read the story
+# 5. Story -> audio: use a speaker embedding to synthesize the narration.
 def text2speech(text: str):
     synthesiser = pipeline("text-to-speech", model="microsoft/speecht5_tts")
     embeddings_dataset = load_dataset(
@@ -84,6 +94,8 @@ def text2speech(text: str):
 
 
 def main():
+    # 6. Connect the stages in the UI: upload, caption, story, narration.
+    # Upload -> caption -> story -> speech. Streamlit reruns on interaction.
     st.set_page_config(page_title="Image to story")
     st.header("Turn photos into an audio stories")
     uploaded_file = st.file_uploader("Choose a photo..", type="jpg")

@@ -17,9 +17,12 @@ uv sync
 Run scripts through uv so they always use that environment:
 
 ```sh
-uv run python _demos/file-read-demo.py
-uv run streamlit run _demos/streamlit-chat-openai.py
+uv run python demos/python-json-read-write.py
+uv run streamlit run gui-demos/streamlit-chat-openai.py
 ```
+
+The `demos` folder contains Python and AI learning examples. Interactive UI
+examples are in `gui-demos`.
 
 To add or update dependencies, use `uv add <package>` and commit both
 `pyproject.toml` and `uv.lock`.

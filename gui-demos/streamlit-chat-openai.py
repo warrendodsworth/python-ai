@@ -1,3 +1,8 @@
+"""Streamlit chat with OpenAI. Run: uv run streamlit run gui-demos/streamlit-chat-openai.py
+
+Install the openai package separately and provide an API key in the app.
+"""
+
 import streamlit as st
 from openai import OpenAI
 
