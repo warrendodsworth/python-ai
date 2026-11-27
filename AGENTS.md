@@ -12,7 +12,7 @@
 Run commands from the repository root:
 
 - `uv sync`: create or update the local environment from the lockfile.
-- `uv run python demos/python-json-read-write.py`: run the JSON example; this overwrites root-level `data.json`.
+- Open `demos/python-basics.ipynb` for Python fundamentals and `demos/hf-image-captioning-setup.ipynb` for local AI inference. The Python notebook writes `python-basics-data.json` in its working directory.
 - `uv run streamlit run gui-demos/streamlit-chat-qwen.py`: launch the hosted Qwen chatbot locally.
 - `uv run streamlit run gui-demos/hf-image-to-audio-story.py`: launch the photo-to-narration demo.
 - `uv add <package>`: add a dependency; commit both dependency files. OpenAI and Gradio examples may require adding their packages.

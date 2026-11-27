@@ -17,12 +17,15 @@ uv sync
 Run scripts through uv so they always use that environment:
 
 ```sh
-uv run python demos/python-json-read-write.py
 uv run streamlit run gui-demos/streamlit-chat-openai.py
 ```
 
 The `demos` folder contains Python and AI learning examples. Interactive UI
 examples are in `gui-demos`.
+
+Start with `demos/python-basics.ipynb` for dictionaries, JSON files and audio.
+Then use `demos/hf-image-captioning-setup.ipynb` for GPU selection and local AI
+inference, followed by `demos/hf-hosted-and-local-inference.ipynb`.
 
 To add or update dependencies, use `uv add <package>` and commit both
 `pyproject.toml` and `uv.lock`.
